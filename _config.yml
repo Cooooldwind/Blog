@@ -13,7 +13,7 @@ timezone: 'Asia/Shanghai'
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://cooooldwind.github.io
+url: https://cooooldwind.netlify.app
 permalink: :year_:month_:day_:title/
 permalink_defaults:
 pretty_urls:
@@ -99,12 +99,4 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: redefine
 
-# Deployment
-## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: git
-  repo: git@gitee.com:CooooldWind/cooooldwind.github.io.git
-  branch: main
-  # type: git
-  # repo: git@github.com:Cooooldwind/cooooldwind.github.io
-  # branch: main
+# 部署由 GitHub Actions 完成，见 .github/workflows/。
