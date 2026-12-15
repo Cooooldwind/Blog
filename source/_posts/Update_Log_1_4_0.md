@@ -1,5 +1,5 @@
 ---
-title: CooooldWind_的小站-1.4.0更新日志
+title: CooooldWind的小站-1.4.0更新日志
 date: 2026-12-15 13:57:30
 tags:
 - 我的小破站

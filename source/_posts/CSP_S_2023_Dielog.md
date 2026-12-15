@@ -1,5 +1,5 @@
 ---
-title: CooooldWind_的CSP-S2023游(jì)
+title: CooooldWind的CSP-S2023游(jì)
 date: 2023-10-21 23:33:32
 tags: 
 - 杂谈

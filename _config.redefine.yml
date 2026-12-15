@@ -2,14 +2,14 @@
 # 未在此处列出的选项沿用主题包内的默认值。
 
 info:
-  title: CooooldWind_的小站
+  title: CooooldWind的小站
   subtitle: Welcome~
-  author: CooooldWind_
+  author: CooooldWind
   url: https://cooooldwind.netlify.app
 
 defaults:
-  favicon: /images/logo.jpg
-  logo: /images/logo.jpg
+  favicon: /images/avatar.png
+  logo: /images/avatar.png
   avatar: /images/avatar.png
 
 colors:
@@ -41,7 +41,7 @@ global:
   open_graph:
     enable: true
     image: /images/redefine-og.webp
-    description: CooooldWind_的小站
+    description: CooooldWind的小站
 
 home_banner:
   enable: true
@@ -102,7 +102,7 @@ navbar:
         Github: https://github.com/Cooooldwind
         Gitee: https://gitee.com/CooooldWind
         洛谷: https://www.luogu.com.cn/user/747369
-        B站: https://space.bilibili.com/399740284
+        B站: https://space.bilibili.com/10002356
         知乎: https://www.zhihu.com/people/Cold_Wind
   search:
     enable: true
@@ -194,3 +194,133 @@ page_templates:
   masonry:
     batch_size: 12
     initial_batch_size: 24
+
+# Respect colors.default_mode (light) on first visit instead of following the
+# OS dark-mode preference. Once the visitor toggles the theme, their stored
+# choice is kept.
+inject:
+  enable: true
+  head:
+    - |
+      <script>
+      (function () {
+        try {
+          var key = "REDEFINE-THEME-STATUS";
+          if (!localStorage.getItem(key)) {
+            localStorage.setItem(key, JSON.stringify({
+              isExpandPageWidth: false,
+              isDark: false,
+              fontSizeLevel: 0,
+              isOpenPageAside: true,
+            }));
+          }
+          var isDark = false;
+          try { isDark = JSON.parse(localStorage.getItem(key)).isDark === true; } catch (e) {}
+          var theme = isDark ? "dark" : "light";
+          document.documentElement.classList.remove("dark", "light");
+          document.documentElement.classList.add(theme);
+          document.documentElement.style.colorScheme = theme;
+          var addBodyClass = function () {
+            if (!document.body) return false;
+            document.body.classList.remove("dark-mode", "light-mode");
+            document.body.classList.add(theme + "-mode");
+            return true;
+          };
+          if (!addBodyClass()) {
+            new MutationObserver(function (m, observer) {
+              if (addBodyClass()) observer.disconnect();
+            }).observe(document.documentElement, { childList: true, subtree: true });
+          }
+        } catch (e) {}
+      })();
+      </script>
+    - |
+      <script>
+      (function () {
+        var updateBackgroundBlur = function () {
+          var threshold = window.innerHeight * 0.5;
+          var scrollY = window.scrollY || window.pageYOffset || 0;
+          document.documentElement.style.setProperty(
+            "--site-bg-blur",
+            scrollY >= threshold ? "15px" : "0px"
+          );
+        };
+        updateBackgroundBlur();
+        window.addEventListener("scroll", updateBackgroundBlur, { passive: true });
+        window.addEventListener("resize", updateBackgroundBlur);
+      })();
+      </script>
+    - |
+      <style>
+        /* 全站（含文章页）使用与首页一致的固定壁纸和滚动模糊逻辑 */
+        body::before {
+          content: "";
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          z-index: 0;
+          background-image: url('/images/background.jpg');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          transform: scale(1.25);
+          filter: blur(var(--site-bg-blur, 0px));
+          transition: filter 0.2s ease;
+          pointer-events: none;
+          will-change: transform, filter;
+        }
+        @media (min-width: 640px) {
+          body::before {
+            transform: scale(1.1);
+          }
+        }
+        /* 首页已经有主题自带的 .home-banner-background，避免重复 */
+        body:has(.home-banner-background)::before {
+          content: none;
+        }
+        main.page-container {
+          position: relative;
+          z-index: 1;
+          background-color: transparent !important;
+        }
+        /* 所有页面（含文章页、相册页）页脚保留主题原本的底色 */
+        .main-content-footer {
+          background-color: var(--background-color) !important;
+        }
+        /* 去掉页脚顶部多余的 mt-5 + border-t-2 */
+        .main-content-footer .footer {
+          border-top: 0 !important;
+          margin-top: 0 !important;
+        }
+        /* Redefine 的导航栏头像默认是 rounded-xs(2px)，这里覆盖成更大的圆角 */
+        .navbar-container .logo-image img {
+          border-radius: 8px !important;
+        }
+        /* 暗色模式下顶部导航栏改为半透明黑色 */
+        .dark .navbar-container,
+        .dark-mode .navbar-container {
+          background: rgba(0, 0, 0, 0.55) !important;
+        }
+        /* 文章卡片改为磨砂半透明，让壁纸透出来 */
+        .article-content-container {
+          background-color: rgba(255, 255, 255, 0.88) !important;
+          -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+        }
+        .dark-mode .article-content-container {
+          background-color: rgba(26, 27, 31, 0.88) !important;
+        }
+        /* 文章右侧目录也加一层磨砂底，避免直接压在壁纸上影响阅读 */
+        .post-toc-wrap {
+          background-color: rgba(255, 255, 255, 0.78) !important;
+          -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+          border-radius: 16px;
+          padding: 14px 12px;
+        }
+        .dark-mode .post-toc-wrap {
+          background-color: rgba(26, 27, 31, 0.78) !important;
+        }
+      </style>
