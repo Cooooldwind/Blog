@@ -38,6 +38,7 @@ jobs:
       - name: Publish generated site to cooooldwind.github.io
         run: |
           rsync -a --delete --exclude .git ./public/ ./deploy-site/
+          cp netlify.toml ./deploy-site/netlify.toml
           cd deploy-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
